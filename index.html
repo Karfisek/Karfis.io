@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#9b59b6">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>Weekly Planner</title>
+<style>
+  body {
+  font-family: 'Quicksand', sans-serif;
+    background: #f6f3fa;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100vw;
+  }
+  .kontejner {
+    background: linear-gradient(135deg, #e3b5f8 60%, #fff 100%);
+    box-shadow: 0 6px 32px rgba(100, 50, 150, 0.15);
+    padding: 32px 36px;
+    border-radius: 18px;
+    width: 420px;
+    max-width: 95vw;
+    border: none;
+    transition: box-shadow 0.2s;
+  }
+  .kontejner:hover {
+    box-shadow: 0 12px 48px rgba(100, 50, 150, 0.22);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 0;
+  }
+  .arrow {
+    background: #fff;
+    border: none;
+    color: #a03be6;
+    font-size: 22px;
+    padding: 8px 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(160,59,230,0.08);
+    transition: background 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .arrow:hover {
+    background: #e3b5f8;
+    box-shadow: 0 4px 16px rgba(160,59,230,0.13);
+  }
+  .week-label {
+    background: #fff;
+    color: #a03be6;
+    padding: 8px 32px;
+    font-weight: 600;
+    font-size: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(160,59,230,0.07);
+    border: none;
+    letter-spacing: 1px;
+  }
+.legend {
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  width: 400px;              /* Enough for 3 items per row */
+  max-width: 100%;
+  align-items: flex-start;
+}
+.legend-item {
+  flex: 0 0 calc(33% - 12px); /* 3 items per row, minus gap */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 15px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 10px;
+  box-shadow: 0 1px 4px rgba(160,59,230,0.07);
+  margin: 0;
+  white-space: nowrap;
+  justify-content: flex-start;
+}
+.legend-circle {
+  min-width: 22px;
+  min-height: 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  margin-right: 7px;
+  border: 2px solid #a03be6;
+  box-shadow: 0 1px 4px rgba(160,59,230,0.07);
+}
+  .controls {
+    margin: 18px 0 12px 0;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .controls input[type="text"] {
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1px solid #a03be6;
+    font-size: 15px;
+    outline: none;
+    background: #fff;
+    transition: border 0.2s;
+  }
+  .controls input[type="text"]:focus {
+    border: 2px solid #a03be6;
+  }
+  .controls input[type="color"] {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 7px;
+    box-shadow: 0 1px 4px rgba(160,59,230,0.07);
+    padding: 0;
+  }
+  .controls button {
+    background: #a03be6;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 16px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(160,59,230,0.09);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .controls button:hover {
+    background: #c77dff;
+    box-shadow: 0 4px 16px rgba(160,59,230,0.13);
+  }
+  table {
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 0 7px;
+    width: 100%;
+    background: none;
+  }
+  td {
+    padding: 7px 10px;
+    border: none;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .day {
+    width: 110px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 16px;
+    color: #6c3483;
+    background: none;
+    letter-spacing: 0.5px;
+  }
+  .circle {
+    width: 28px;
+    height: 28px;
+    border: 2px solid;
+    border-radius: 50%;
+    margin: 0 auto;
+    cursor: pointer;
+    background: #fff;
+    transition: box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 1px 4px rgba(160,59,230,0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .circle.filled {
+    background: currentColor;
+    box-shadow: 0 2px 8px rgba(160,59,230,0.13);
+  }
+  .today {
+    background: #f7f7f794 !important;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(160,59,230,0.09);
+  }
+  @media (max-width: 600px) {
+    .kontejner {
+      padding: 12px 4vw;
+      width: 98vw;
+      border-radius: 10px;
+    }
+    .week-label {
+      font-size: 18px;
+      padding: 7px 12px;
+    }
+    .day {
+      font-size: 14px;
+      width: 80px;
+    }
+    .circle, .legend-circle {
+      width: 20px;
+      height: 20px;
+    }
+    .controls input[type="text"], .controls button {
+      font-size: 13px;
+      padding: 6px 8px;
+    }
+  }
+  .reset-btn {
+  display: block;
+  margin: 28px auto 0 auto;
+  background: linear-gradient(90deg, #ff4b2b 60%, #ff416c 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 32px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(255,65,108,0.13);
+  transition: background 0.2s, box-shadow 0.2s;
+  letter-spacing: 1px;
+}
+.reset-btn:hover {
+  background: linear-gradient(90deg, #ff416c 60%, #ff4b2b 100%);
+  box-shadow: 0 4px 24px rgba(255,65,108,0.18);
+}
+.calendar-logo-text {
+  font-family: 'Quicksand', sans-serif; /* modern clean font */
+  font-size: 36px;                    /* slightly bigger */
+  font-weight: 700;                   /* bold */
+  text-align: center;
+  background: #a78bfa; /* gradient text */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 10px rgba(167,139,250,0.3); /* subtle glow */
+  margin-bottom: 25px;
+  padding: 10px 20px;
+  border-radius: 12px;
+}
+
+
+</style>
+</head>
+<body>
+<div class="container">
+<div class="kontejner">
+
+<div class="calendar-logo-text">
+  Weekly Calendar
+</div>
+
+
+<div class="legend" id="legend"></div>
+
+<div class="controls">
+  <input type="text" id="colorName" placeholder="Name (e.g. k)" maxlength="7>">
+  <input type="color" id="colorValue" value="#ff0000">
+  <button onclick="addColor()">Add Color</button>
+  <button onclick="removeColor()">Remove Last Color</button>
+</div>
+<div class="header">
+  <button class="arrow" onclick="prevWeek()">&#8592;</button>
+  <div class="week-label" id="weekLabel">WEEK 1</div>
+  <button class="arrow" onclick="nextWeek()">&#8594;</button>
+</div>
+<table id="planner">
+  <tbody></tbody>
+</table>
+<button class="reset-btn" onclick="resetCalendar()">Reset Calendar</button>
+</div>
+</div>
+<script>
+const days = ["Pondělí","Úterý","Středa","Čtvrtek","Pátek","Sobota","Neděle"];
+const totalWeeks = 10;
+let currentWeek = 0;
+
+let jsDay = new Date().getDay();
+let todayIndex = (jsDay === 0) ? 6 : jsDay - 1;
+
+let saved = JSON.parse(localStorage.getItem("plannerData")) || {};
+let colors = saved.colors || [
+  {name:"k", color:"blueviolet"},
+  {name:"z", color:"red"},
+  {name:"h", color:"gold"},
+  {name:"m", color:"cyan"}
+];
+let state = saved.state || Array.from({length: totalWeeks}, () =>
+  Array.from({length: days.length}, () =>
+    Array.from({length: colors.length}, () => false)
+  )
+);
+
+function saveAll() {
+  localStorage.setItem("plannerData", JSON.stringify({colors,state}));
+}
+
+function renderLegend() {
+  const legend = document.getElementById("legend");
+  legend.innerHTML = "";
+  colors.forEach(c => {
+    const span = document.createElement("span");
+    span.className = "legend-item";
+    span.innerHTML = `<div class="legend-circle" style="background:${c.color}; border-color:${c.color}"></div>${c.name}`;
+    legend.appendChild(span);
+  });
+}
+
+function renderWeek() {
+  document.getElementById("weekLabel").textContent = "WEEK " + (currentWeek+1);
+  const tbody = document.querySelector("#planner tbody");
+  tbody.innerHTML = "";
+
+  days.forEach((day, dIdx) => {
+    const row = document.createElement("tr");
+
+    const dayCell = document.createElement("td");
+    dayCell.className = "day";
+    dayCell.textContent = day;
+
+    if (dIdx === todayIndex && currentWeek === 0) {
+      row.classList.add("today");
+    }
+
+    row.appendChild(dayCell);
+
+    colors.forEach((c, cIdx) => {
+      const circle = document.createElement("div");
+      circle.className = "circle";
+      circle.style.borderColor = c.color;
+      circle.style.color = c.color;
+
+      if (state[currentWeek][dIdx][cIdx]) circle.classList.add("filled");
+
+      circle.addEventListener("click", () => {
+        state[currentWeek][dIdx][cIdx] = !state[currentWeek][dIdx][cIdx];
+        saveAll();
+        renderWeek();
+      });
+
+      const td = document.createElement("td");
+      td.appendChild(circle);
+      row.appendChild(td);
+    });
+
+    tbody.appendChild(row);
+  });
+  renderLegend();
+}
+
+function prevWeek() {
+  if (currentWeek > 0) {
+    currentWeek--;
+    renderWeek();
+  }
+}
+function nextWeek() {
+  if (currentWeek < totalWeeks-1) {
+    currentWeek++;
+    renderWeek();
+  }
+}
+
+function addColor() {
+  if (colors.length >= 6) {
+    alert("Maximum 6 legends allowed.");
+    return;
+  }
+  const name = document.getElementById("colorName").value.trim() || "x";
+  const color = document.getElementById("colorValue").value;
+  colors.push({name, color});
+  state.forEach(week => week.forEach(day => day.push(false)));
+  saveAll();
+  renderWeek();
+}
+
+function removeColor() {
+  if (colors.length > 0) {
+    colors.pop();
+    state.forEach(week => week.forEach(day => day.pop()));
+    saveAll();
+    renderWeek();
+  }
+}
+function resetCalendar() {
+  if (confirm("Are you sure you want to reset the whole calendar?")) {
+    colors = [];
+    state = Array.from({length: totalWeeks}, () =>
+      Array.from({length: days.length}, () => [])
+    );
+    localStorage.removeItem("plannerData");
+    saveAll();
+    location.reload();
+  }
+}
+
+renderWeek();
+</script>
+
+</body>
+</html>
